@@ -1,0 +1,26 @@
+# Keycloak Configuration Examples
+# Copy this file to .env.local and update with your specific values
+
+# Development Environment
+REACT_APP_KEYCLOAK_URL=https://idp.kornferrytalent-dev.com/
+REACT_APP_KEYCLOAK_REALM=KFDigitalTest
+REACT_APP_KEYCLOAK_CLIENT_ID=kfd-app
+
+# Local Development (if running Keycloak locally)
+# REACT_APP_KEYCLOAK_URL=http://localhost:8080/
+# REACT_APP_KEYCLOAK_REALM=KFDigitalTest
+# REACT_APP_KEYCLOAK_CLIENT_ID=kfd-app
+
+# Production Environment
+# REACT_APP_KEYCLOAK_URL=https://your-production-keycloak.com/
+# REACT_APP_KEYCLOAK_REALM=KFDigitalTest
+# REACT_APP_KEYCLOAK_CLIENT_ID=kfd-app
+
+# Common OneLogin Configuration Values
+# Replace these with your actual OneLogin domain and app ID
+ONELOGIN_DOMAIN=your-company.onelogin.com
+ONELOGIN_APP_ID=123456
+
+# MS Entra ID Configuration
+# Replace with your actual Azure AD tenant ID
+AZURE_TENANT_ID=your-tenant-id-here 

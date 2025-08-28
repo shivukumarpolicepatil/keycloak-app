@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Creation</title>
+    <link rel="stylesheet" href="role-creation.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2>Create Role</h2>
+            </div>
+            <div class="card-content">
+                <div class="form-group">
+                    <label>Role Name</label>
+                    <input type="text" id="roleName" placeholder="Enter role name">
+                </div>
+
+                <div class="form-group">
+                    <label>Assign Products</label>
+                    <div class="grid" id="productsGrid"></div>
+                </div>
+
+                <div id="resourcesContainer"></div>
+
+                <div class="form-group">
+                    <label>Assign Permissions</label>
+                    <div class="grid" id="permissionsGrid"></div>
+                </div>
+
+                <button id="saveButton">Save Role</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const products = ["Pay", "Listen", "Assess", "PM", "Arch"];
+        const resourcesMap = {
+            Pay: ["Transactions", "Accounts", "Billing"],
+            Listen: ["AudioStream", "Transcripts"],
+            Assess: ["Quizzes", "Scores"],
+            PM: ["Projects", "Milestones"],
+            Arch: ["Blueprints", "Specifications"]
+        };
+        const permissions = ["Read", "Write", "Delete", "Manage"];
+
+        let selectedProducts = [];
+        let selectedResources = {};
+        let selectedPermissions = [];
+
+        function createCheckbox(id, label, checked, onChange) {
+            const div = document.createElement('div');
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = id;
+            checkbox.checked = checked;
+            checkbox.addEventListener('change', onChange);
+
+            const span = document.createElement('span');
+            span.textContent = label;
+            span.className = 'ml-2';
+
+            div.appendChild(checkbox);
+            div.appendChild(span);
+            return div;
+        }
+
+        function toggleProduct(product) {
+            if (selectedProducts.includes(product)) {
+                selectedProducts = selectedProducts.filter(p => p !== product);
+                delete selectedResources[product];
+            } else {
+                selectedProducts.push(product);
+                selectedResources[product] = [];
+            }
+            renderResources();
+        }
+
+        function toggleResource(product, resource) {
+            if (!selectedResources[product]) {
+                selectedResources[product] = [];
+            }
+            if (selectedResources[product].includes(resource)) {
+                selectedResources[product] = selectedResources[product].filter(r => r !== resource);
+            } else {
+                selectedResources[product].push(resource);
+            }
+        }
+
+        function togglePermission(permission) {
+            if (selectedPermissions.includes(permission)) {
+                selectedPermissions = selectedPermissions.filter(p => p !== permission);
+            } else {
+                selectedPermissions.push(permission);
+            }
+        }
+
+        function renderProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            productsGrid.innerHTML = '';
+            products.forEach(product => {
+                const checkbox = createCheckbox(
+                    `product-${product}`,
+                    product,
+                    selectedProducts.includes(product),
+                    () => toggleProduct(product)
+                );
+                productsGrid.appendChild(checkbox);
+            });
+        }
+
+        function renderResources() {
+            const resourcesContainer = document.getElementById('resourcesContainer');
+            resourcesContainer.innerHTML = '';
+            selectedProducts.forEach(product => {
+                const div = document.createElement('div');
+                const label = document.createElement('label');
+                label.textContent = `Resources for ${product}`;
+                div.appendChild(label);
+
+                const grid = document.createElement('div');
+                grid.className = 'grid';
+                resourcesMap[product].forEach(resource => {
+                    const checkbox = createCheckbox(
+                        `resource-${product}-${resource}`,
+                        resource,
+                        selectedResources[product]?.includes(resource),
+                        () => toggleResource(product, resource)
+                    );
+                    grid.appendChild(checkbox);
+                });
+                div.appendChild(grid);
+                resourcesContainer.appendChild(div);
+            });
+        }
+
+        function renderPermissions() {
+            const permissionsGrid = document.getElementById('permissionsGrid');
+            permissionsGrid.innerHTML = '';
+            permissions.forEach(permission => {
+                const checkbox = createCheckbox(
+                    `permission-${permission}`,
+                    permission,
+                    selectedPermissions.includes(permission),
+                    () => togglePermission(permission)
+                );
+                permissionsGrid.appendChild(checkbox);
+            });
+        }
+
+        function handleSave() {
+            const roleName = document.getElementById('roleName').value;
+            const roleData = {
+                roleName,
+                selectedProducts,
+                selectedResources,
+                selectedPermissions
+            };
+            console.log('Saving Role:', roleData);
+            // Place to call backend API
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderPermissions();
+            document.getElementById('saveButton').addEventListener('click', handleSave);
+        });
+    </script>
+</body>
+</html> 
